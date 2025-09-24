@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MMC Attendance Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+
+</head>
+
+<body>
+
+    <div class="main-container"><h1>🕉️ MMC Attendance Dashboard</h1></div>
+    <div
+        style="margin: 5px;border:2px solid grey;border-radius: 50px; font-size: 30px;text-align: center; color: #79002c;">
+        हरे कृष्ण 🙏</div>
+    <div  onclick="openMantraDialog()" style="cursor:pointer; color: #007b5e;position: relative; text-align: center; text-decoration: underline;">Hare Krishna
+        Mahamantra</div>
+    <img src="https://img.pikbest.com/png-images/20250502/lord-krishna-logo-badge_11695534.png!sw800" alt=""
+        style="height:90px;width: 90px;position: fixed;top :-5px;left: 0px;">
+    <div class="container">
+        <h2>Attendance System</h2>
+        <table>
+            <tr>
+                <th>Room</th>
+                <th>Edit</th>
+                <th>View</th>
+            </tr>
+            {% for room in rooms %}
+            <tr>
+                <td>{{ room.name }}</td>
+                <td><button class="edit-btn" onclick="openPasswordModal('{{ room.room_id }}')">➝</button></td>
+                <td><a class="view-btn" href="/view/{{ room.room_id }}">View</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <div id="mantraDialog" style="display: none; position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); background-color: white; padding: 25px;
+    border: 2px solid #007b5e; box-shadow: 0 0 15px rgba(0,0,0,0.3); z-index: 1000;
+    border-radius: 10px; text-align: center; width: 300px;">
+        <p style="font-size: 16px; color: #333;">
+            🌸 हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे<br>
+            हरे राम हरे राम राम राम हरे हरे 🌸
+        </p>
+        <button onclick="closeMantraDialog()" style="margin-top: 15px; padding: 8px 16px;
+        background-color: #007b5e; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Close
+        </button>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal">
+        <div class="modal-content">
+            <h3>Enter Password to Edit</h3>
+            <input type="password" id="passwordInput" required placeholder="Password">
+            <br><br>
+            <button onclick="submitPassword()">Submit</button>
+            <button onclick="closePasswordModal()">Cancel</button>
+        </div>
+    </div>
+    <div id="passwordModal">
+        <h3>Enter Password to Edit</h3>
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+        <form method="POST" action="/edit/{{ room_id }}" id="passwordForm">
+            <input type="password" name="password" id="passwordInput" required>
+            <br>
+            <button type="submit">Submit</button>
+            <button type="button" onclick="closeModal()">Cancel</button>
+        </form>
+    </div>
+    <div class="page-wrapper" >
+    <!-- Your header, content, table, etc. -->
+    
+    <footer>
+      © 2025 MMC Attendance System. All rights reserved.
+    </footer>
+  </div>
+
+    <script>
+
+        let selectedRoomId = null;
+
+        function openPasswordModal(roomId) {
+            selectedRoomId = roomId;
+            document.getElementById('passwordInput').value = '';
+            document.getElementById("passwordModal").style.display = "block";
+        }
+
+        function closePasswordModal() {
+            document.getElementById("passwordModal").style.display = "none";
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function submitPassword() {
+            const password = document.getElementById("passwordInput").value;
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = `/edit/${selectedRoomId}`;
+
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "password";
+            input.value = password;
+
+            form.appendChild(input);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+
+    <script>
+        function openMantraDialog() {
+            document.getElementById("mantraDialog").style.display = "block";
+        }
+
+        function closeMantraDialog() {
+            document.getElementById("mantraDialog").style.display = "none";
+        }
+    </script>
+
+    
+</body>
+
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .radio-group {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Mark Attendance for Room {{ room_id }}</h2>
+
+    <form method="POST" action="/submit_attendance" id="attendanceForm">
+        <input type="hidden" name="room_id" value="{{ room_id }}">
+
+        <div class="radio-group">
+            <label><input type="radio" name="scheme" value="1" checked> E1RC</label>
+            <label><input type="radio" name="scheme" value="2"> E2RC</label>
+            <label><input type="radio" name="scheme" value="3"> E3RC</label>
+        </div>
+
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>Present</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student }}</td>
+                <td>
+                    <input type="checkbox" name="present_{{ loop.index0 }}" value="1">
+                    <input type="hidden" name="student_{{ loop.index0 }}" value="{{ student }}">
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <input type="hidden" name="total_students" value="{{ students|length }}">
+        <br>
+        <button type="submit">Submit Attendance</button>
+    </form>
+    <script>
+        document.getElementById("attendanceForm").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                this.submit();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
